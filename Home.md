@@ -81,6 +81,14 @@ ricat --pages my_large_file.txt
 
 Displays the content of `my_large_file.txt` with pagination according to the terminal window size.
 
+### Piping output to ricat
+
+```bash
+df | ricat --search --text "nvme0"
+```
+`df` shows the disk usage of all the disks in the system, by piping that output to ricat, we can see the disk usage by all the paritions of the disk denoted by : nvme0.
+
+
 ## Extending `ricat`
 
 To add new features to `ricat`, implement the `LineTextFeature` trait for your struct. This approach makes it straightforward to integrate new functionalities.
@@ -88,13 +96,3 @@ To add new features to `ricat`, implement the `LineTextFeature` trait for your s
 ## How to Contribute
 
 Contributions are welcome! If you have ideas for new features or improvements, please submit a pull request or open an issue on our GitHub repository.
-
-## Release Notes
-
-- **0.3.2**: Added pagination with the `--pages` flag.
-- **0.3.0**: Improved file concatenation and search functionality.
-- **0.1.2 to 0.2.0**: Introduced dollar sign appending and tab space replacement.
-- **0.1.1**: Added line numbering feature.
-- **0.1.0**: Initial release with basic functionality.
-
-Thank you for your interest in `ricat`. We look forward to your contributions and feedback!

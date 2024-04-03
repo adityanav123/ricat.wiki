@@ -69,7 +69,7 @@ Adding new features to `ricat` is designed to be straightforward. Implement the 
 
 ## Contributing to ricat
 
-We welcome contributions! Whether you're fixing bugs, adding new features, or improving documentation, your help makes `ricat` better for everyone. To contribute, submit a pull request or open an issue on our GitHub repository.
+Any Contributions are welcome! Whether you're fixing bugs, adding new features, or improving documentation, your help makes `ricat` better for everyone. To contribute, submit a pull request or open an issue on our GitHub repository.
 
 ## Troubleshooting
 

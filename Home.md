@@ -1,98 +1,76 @@
 
 # ricat Wiki
 
-Welcome to the wiki for `ricat`, a Rust-based implementation of the classic Unix `cat` command. This project reimagines `cat` with modern Rust programming techniques, focusing on extensibility, performance, and ease of use.
+Welcome to the official wiki page for `ricat`, a robust tool designed to enhance your command-line efficiency with Rust's power. This documentation aims to provide comprehensive insights into installing, using, and contributing to `ricat`.
 
-## Overview
-
-`ricat` stands for Rust-Implemented `cat`, drawing inspiration from GNU Core Utilities' `cat` command. It demonstrates Rust's capabilities in system utilities development, offering a modular and trait-based design for extending functionality.
+## Quick Links
+- [Getting Started](#getting-started)
+- [Using ricat](#using-ricat)
+- [Extensibility](#extensibility)
+- [Contributing to ricat](#contributing-to-ricat)
+- [Troubleshooting](#troubleshooting)
 
 ## Getting Started
 
-### Installation
+### Prerequisites
+Before you begin, ensure Rust and Cargo are installed on your system. Visit the [official Rust installation guide](https://www.rust-lang.org/tools/install) if you haven't installed Rust yet.
 
-To install `ricat`, ensure you have Rust and Cargo installed on your system. If Rust is not installed, you can get it from [the official Rust website](https://www.rust-lang.org/tools/install).
-
-Install `ricat` from crates.io using Cargo:
-
+### Installing ricat
+To install `ricat`, use the following Cargo command:
 ```bash
 cargo install ricat
 ```
+This will download and install the latest `ricat` version from crates.io.
 
-This command makes the `ricat` binary available in your terminal.
+## Using ricat
 
-## Features and Example Commands
+`ricat` can perform a variety of tasks from displaying file contents to concatenating files, and even encoding or decoding base64 data. Here's how to use some of its features:
 
-`ricat` introduces a range of features, each designed to enhance your command-line experience. Below are the features along with example commands:
+- **Displaying Files**
+    Display the contents of a file simply:
+    ```bash
+    ricat file.txt
+    ```
 
-### Read a File
+- **Line Numbering**
+    To view a file with line numbers:
+    ```bash
+    ricat -n file.txt
+    ```
 
-```bash
-ricat my_file.txt
-```
+- **Appending Symbols**
+    Append a dollar sign at the end of each line:
+    ```bash
+    ricat -d file.txt
+    ```
 
-Reads and displays the content of `my_file.txt`.
+- **Concatenating Files**
+    Combine multiple files:
+    ```bash
+    ricat file1.txt file2.txt file3.txt
+    ```
 
-### Enable Line Numbering
+- **Searching in Files**
+    Search for text within a file:
+    ```bash
+    ricat --search --text "search_query" file.txt
+    ```
 
-```bash
-ricat -n my_file.txt
-```
+- **Encoding/Decoding Base64**
+    Encode or decode base64 data:
+    ```bash
+    ricat --encode-base64 message.txt
+    ricat --decode-base64 encoded.txt
+    ```
 
-Displays the content of `my_file.txt` with line numbers.
+## Extensibility
 
-### Append `$` at the End of Each Line
+Adding new features to `ricat` is designed to be straightforward. Implement the `LineTextFeature` trait for your struct, and you can easily extend `ricat`'s functionality to include your custom feature.
 
-```bash
-ricat -d my_file.txt
-```
+## Contributing to ricat
 
-Appends a `$` sign at the end of each line in `my_file.txt`.
+We welcome contributions! Whether you're fixing bugs, adding new features, or improving documentation, your help makes `ricat` better for everyone. To contribute, submit a pull request or open an issue on our GitHub repository.
 
-### Concatenate Multiple Files
+## Troubleshooting
 
-```bash
-ricat file1.txt file2.txt file3.txt
-```
-
-Concatenates and displays the contents of `file1.txt`, `file2.txt`, and `file3.txt`.
-
-### Search Within a File
-
-```bash
-ricat --search --text "pattern" my_file.txt
-```
-
-Searches for "pattern" in `my_file.txt` and displays lines containing the pattern.
-
-### Read from stdin
-
-```bash
-ricat
-```
-
-Displays "Hello, ricat" by reading from standard input (stdin).
-
-### Apply Pagination
-
-```bash
-ricat --pages my_large_file.txt
-```
-
-Displays the content of `my_large_file.txt` with pagination according to the terminal window size.
-
-### Piping output to ricat
-
-```bash
-df | ricat --search --text "nvme0"
-```
-`df` shows the disk usage of all the disks in the system, by piping that output to ricat, we can see the disk usage by all the paritions of the disk denoted by : nvme0.
-
-
-## Extending `ricat`
-
-To add new features to `ricat`, implement the `LineTextFeature` trait for your struct. This approach makes it straightforward to integrate new functionalities.
-
-## How to Contribute
-
-Contributions are welcome! If you have ideas for new features or improvements, please submit a pull request or open an issue on our GitHub repository.
+Encountered an issue? Check out the [GitHub Discussions](https://github.com/adityanav123/ricat/discussions) page to report bugs or find solutions.

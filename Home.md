@@ -53,7 +53,7 @@ This will download and install the latest `ricat` version from crates.io.
 - **Searching in Files**
     Search for text within a file:
     ```bash
-    ricat --search --text "search_query" file.txt
+    ricat --search --text "search_query_or_regex" file.txt
     ```
 
 - **Encoding/Decoding Base64**

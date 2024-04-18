@@ -20,7 +20,7 @@ To install `ricat`, use the following Cargo command:
 ```bash
 cargo install ricat
 ```
-This will download and install the latest `ricat` version from crates.io.
+This will download and install the latest `ricat` version from crates.io. Crates.io link : [ricat](https://crates.io/crates/ricat)
 
 ## Using ricat
 
